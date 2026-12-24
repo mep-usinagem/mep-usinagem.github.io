@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="MEP Usinagem — Proposta e contrato">
+<meta property="og:description" content="Sistema de Carga Máquina e Produção">
+<title>MEP Usinagem — Proposta e contrato</title>
+<style>
+:root{--pt:#111317;--g1:#1c2026;--g2:#2c323a;--la:#c2570c;--lac:#ffa45c;--ink:#1a1d21;--mu:#5d6671;--li:#dcdfe4;--bg:#eef0f2;--ok:#13744f;--er:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input{font:inherit}
+.topo{background:#000;color:#fff}
+.topo>div{max-width:1060px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.topo img{height:58px;display:block}
+.topo b{display:block;font-size:17px}.topo span{color:#b9bfc7;font-size:13px}
+.topo .fx{margin-left:auto;border:1px solid #4a515b;border-radius:99px;padding:5px 12px;color:#fff;white-space:nowrap}
+.faixa{background:#fff3cd;color:#5c4300;text-align:center;padding:8px 16px;font-weight:600;font-size:14px}
+.faixa button{margin:3px;padding:5px 12px;border:1px solid #b08a1e;border-radius:8px;background:#fff;cursor:pointer}
+.faixa button[aria-pressed=true]{background:#5c4300;color:#fff}
+main{max-width:1060px;margin:auto;padding:18px 20px 50px}
+.passos{display:flex;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.passos li{flex:1;border-top:4px solid #cbd0d6;padding-top:7px;font-size:13px;font-weight:600;color:var(--mu)}
+.passos li.on{border-color:var(--la);color:var(--ink)}
+.capa{background:linear-gradient(135deg,var(--pt),var(--g2));color:#fff;border-radius:16px;padding:28px 32px}
+.capa small{color:var(--lac);font-weight:700;font-size:13px}
+h1{font-size:clamp(24px,3.6vw,36px);line-height:1.15;margin:6px 0 10px;max-width:800px;text-wrap:balance}
+.capa p{margin:0;max-width:760px;color:#d9dde2}
+h2{font-size:19px;margin:24px 0 10px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cx{background:#fff;border:1px solid var(--li);border-radius:12px;padding:16px 18px}
+.cx h3{margin:0 0 5px;font-size:15px}.cx p{margin:0;color:var(--mu);font-size:14px}
+.cam{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cam .cx{padding:12px 14px}.cam .aq{border:2px solid var(--la)}
+.cam small{font-weight:700;color:var(--la)}
+.fora{margin-top:12px;color:var(--mu);font-size:14px}
+.duas{display:grid;grid-template-columns:.8fr 1.4fr;gap:14px}
+.preco{background:linear-gradient(145deg,var(--pt),var(--g2));color:#fff;border-radius:14px;padding:24px}
+.preco b{display:block;font-size:clamp(28px,4.5vw,40px);line-height:1.15;margin:6px 0}
+.preco p{margin:8px 0 0;color:#d0d5db;font-size:14px}
+table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid var(--li)}tr:last-child td{border:0}
+td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ler{max-height:420px;overflow:auto}
+.ler h3{font-size:14px;margin:16px 0 4px}.ler h3:first-child{margin-top:0}.ler p,.ler li{color:#363c44;font-size:14px;margin:0 0 6px}.ler ul{margin:0 0 6px;padding-left:20px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-size:13px;font-weight:600}
+.form input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid #aeb5bd;border-radius:9px;background:#fff}
+.form .mal{border-color:var(--er)}.form em{display:block;color:var(--er);font-style:normal;font-size:13px;min-height:20px}
+.conc{display:flex;gap:12px;margin-top:8px;padding:14px;border:1px solid #a9d9c2;border-radius:10px;background:#f0faf5;cursor:pointer}
+.conc input{width:20px;height:20px;flex:none;margin:2px 0 0}
+.acoes{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.bt{min-height:46px;padding:0 22px;border:1px solid #aeb5bd;border-radius:10px;background:#fff;font-weight:700;cursor:pointer}
+.pri{background:var(--la);border-color:var(--la);color:#fff;margin-left:auto}
+.bt:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--lac);outline-offset:2px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fdeceb;color:var(--er)}.msg.ok{background:#e9f7f0;color:var(--ok)}.msg:empty{display:none}
+.rod{text-align:center;color:var(--mu);font-size:13px;margin-top:34px}.rod i{display:block;font-family:Georgia,serif}
+.barra{position:sticky;top:0;background:#000;padding:10px;display:flex;gap:10px;justify-content:center}
+.folha{background:#fff;width:210mm;max-width:100%;margin:22px auto;padding:15mm 17mm;box-shadow:0 8px 30px #0002}
+.folha header{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--la);padding-bottom:12px;margin-bottom:14px}
+.folha header img{height:92px}.folha h1{font-size:21px;margin:0 0 4px}
+.folha h2{font-size:14px;margin:15px 0 4px;break-after:avoid}
+.folha p,.folha li{font-size:10.5pt;line-height:1.5;margin:0 0 6px}.folha ul{margin:0 0 6px;padding-left:20px}
+.selo{border:2px solid #3b9b72;border-radius:10px;padding:14px 16px;margin-top:20px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.selo.t{border-color:#b08a1e}.selo b.q{display:block;color:var(--ok);font-size:15px;margin-bottom:8px}.selo.t b.q{color:#7a5a00}
+.selo div{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12.5px}.selo code{display:block;margin-top:10px;font-size:11px;word-break:break-all}
+@media(max-width:800px){.grade,.cam,.duas,.form,.selo div{grid-template-columns:1fr}.capa{padding:22px 20px}.topo .fx{display:none}.folha{padding:22px 18px}}
+@media print{.np{display:none!important}body{background:#fff}.folha{width:auto;margin:0;padding:0;box-shadow:none}@page{size:A4;margin:15mm}}
+</style>
+</head>
+<body>
+<div id="tela"></div>
+<script>
+var D = null, API = 'https://script.google.com/macros/s/AKfycbxS7y9kAy0YW6UDoJLXhDhNCfDTLXOE4hCG6efuSAK-aELiAhwor0cPLSRHhM5Ft6-7bQ/exec';
+var EL = document.getElementById('tela'), etapa = 1, feito = false;
+var ENVIO = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+function $(i) { return document.getElementById(i); }
+function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function moeda(v) { return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+function data(i) { return i.split('-').reverse().join('/'); }
+function dig(v) { return String(v || '').replace(/\D/g, ''); }
+function rodape() { return '<div class="rod"><i>' + h(D.versiculo) + '</i>' + h(D.versiculoRef) + '<br>' + h(D.assinatura) + '</div>'; }
+function clausulas(cs, tag) {
+  return cs.map(function (c, i) {
+    return '<' + tag + '>' + (i + 1) + '. ' + h(c.t) + '</' + tag + '>' + c.b.map(function (x) {
+      return typeof x === 'string' ? '<p>' + h(x) + '</p>' : '<ul>' + x.map(function (l) { return '<li>' + h(l) + '</li>'; }).join('') + '</ul>';
+    }).join('');
+  }).join('');
+}
+function cpfOk(v) {
+  var c = dig(v); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (var t = 9; t < 11; t++) { for (var s = 0, i = 0; i < t; i++) s += c[i] * (t + 1 - i); if (s * 10 % 11 % 10 !== +c[t]) return false; }
+  return true;
+}
+
+function desenhar() {
+  if (D.tela === 'aviso') { EL.innerHTML = '<main><div class="cx" style="max-width:520px;margin:60px auto;text-align:center"><h1>' + h(D.titulo) + '</h1><p>' + h(D.texto) + '</p></div></main>'; return; }
+  if (D.tela === 'contrato') return contrato();
+  var c = D.comercial, ps = c.parcelas;
+  EL.innerHTML = '<div class="topo"><div><img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"><div><b>' + h(D.projeto) + '</b><span>Proposta comercial</span></div><span class="fx">Fase ' + D.fase + '</span></div></div>' +
+    (D.teste && !D.previa ? '<div class="faixa">Modo de teste: um aceite feito agora não tem valor.</div>' : '') +
+    '<main><ol class="passos"><li>1. O que você recebe</li><li>2. Investimento e contrato</li><li>3. Aceite</li></ol>' +
+    '<section data-e="1"><div class="capa"><small>Fase ' + D.fase + ' · ' + h(D.nome) + '</small><h1>' + h(D.chamada) + '</h1><p>' + h(D.resumo) + '</p></div>' +
+      '<h2>O que esta fase entrega</h2><div class="grade">' + D.itens.map(function (i) { return '<div class="cx"><h3>' + h(i[0]) + '</h3><p>' + h(i[1]) + '</p></div>'; }).join('') + '</div>' +
+      '<p class="fora"><b>Não faz parte desta fase:</b> ' + h(D.fora) + '.</p>' +
+      '<h2>O caminho completo</h2><div class="cam">' + D.fases.map(function (f) { return '<div class="cx' + (f.n === D.fase ? ' aq' : '') + '"><small>Fase ' + f.n + (f.n === D.fase ? ' (esta)' : '') + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p></div>'; }).join('') + '</div>' +
+      '<p class="fora">Cada fase tem aceite próprio. Aceitar esta não obriga a contratar as próximas.</p>' +
+      '<div class="acoes"><button class="bt pri" data-ir="2">Ver investimento</button></div></section>' +
+    '<section data-e="2"><div class="duas"><div class="preco">Investimento da Fase ' + D.fase + '<b>' + (c.completo ? moeda(c.valor) : 'A combinar') + '</b>' +
+        (c.completo ? (ps.length === 1 ? 'Parcela única' : 'Em ' + ps.length + ' parcelas') + '<p>Sem mensalidade.' + (c.cascata ? ' As parcelas começam depois da última parcela da fase anterior.' : '') + '</p>' : '<p>Valor, parcelas e datas ainda serão combinados.</p>') + '</div>' +
+      '<div class="cx">' + (c.completo ? '<table>' + ps.map(function (p) { return '<tr><td>' + p.n + 'ª parcela</td><td>' + data(p.vencimento) + '</td><td>' + moeda(p.valor) + '</td></tr>'; }).join('') + '</table>' :
+        '<h3>Como vai funcionar</h3><p>Depois de combinados, os vencimentos aparecem aqui, um por linha. Se o pagamento for em cascata, uma fase só começa a ser paga quando a anterior terminar.</p>') + '</div></div>' +
+      '<h2>Contrato completo</h2><div class="cx ler" tabindex="0" aria-label="Texto do contrato">' + clausulas(D.clausulas, 'h3') + '</div>' +
+      '<div class="acoes"><button class="bt" data-ir="1">Voltar</button><button class="bt pri" data-ir="3">Ir para o aceite</button></div></section>' +
+    '<section data-e="3">' + formulario() + '</section>' + rodape() + '</main>';
+  ir(1); ligar();
+}
+function formulario() {
+  if (D.aceita) return '<div class="cx"><h2 style="margin-top:0">Esta fase já foi aceita</h2><p>O contrato foi enviado por e-mail no dia do aceite.</p></div><div class="acoes"><button class="bt" data-ir="2">Voltar</button></div>';
+  if (!D.podeAceitar) return '<div class="cx"><h2 style="margin-top:0">Aceite ainda não liberado</h2><p>' + (D.comercial.completo ? 'Esta fase ainda não foi liberada para aceite.' : 'Falta combinar valor, parcelas e datas. Assim que estiver tudo certo, o aceite aparece aqui.') + '</p></div><div class="acoes"><button class="bt" data-ir="2">Voltar</button></div>';
+  var c = D.cliente, f = function (id, r, v, x) { return '<label>' + r + '<input id="' + id + '" value="' + h(v) + '" ' + (x || '') + '></label>'; };
+  return '<form class="cx" id="form" novalidate><h2 style="margin-top:0">Aceite eletrônico da Fase ' + D.fase + '</h2><div class="form">' +
+    f('razao', 'Razão social', c.razaoSocial) + f('cnpj', 'CNPJ', c.cnpj, 'inputmode="numeric"') + f('nome', 'Nome do responsável', c.responsavel, 'autocomplete="name"') +
+    '<label>CPF do responsável<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="cpfm"><em id="cpfm"></em></label>' +
+    f('cargo', 'Cargo', c.cargo) + f('email', 'E-mail que recebe o contrato e os lembretes', c.email, 'type="email"') + f('whatsapp', 'WhatsApp (opcional)', '', 'inputmode="tel"') + '</div>' +
+    '<label class="conc"><input type="checkbox" id="conc"><span>' + h(D.declaracao) + '</span></label>' +
+    '<div id="msg" class="msg" role="status"></div><div class="acoes"><button type="button" class="bt" id="volta" data-ir="2">Voltar</button><button class="bt pri" id="ok">Aceitar a Fase ' + D.fase + '</button></div></form>';
+}
+function ir(n) {
+  if (feito) return;
+  etapa = n;
+  EL.querySelectorAll('[data-e]').forEach(function (s) { s.hidden = +s.dataset.e !== n; });
+  EL.querySelectorAll('.passos li').forEach(function (l, i) { l.className = i < n ? 'on' : ''; if (i === n - 1) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current'); });
+  scrollTo(0, 0);
+}
+function ligar() {
+  EL.querySelectorAll('[data-ir]').forEach(function (b) { b.onclick = function () { ir(+b.dataset.ir); }; });
+  if (!$('form')) return;
+  $('cpf').oninput = function () {
+    var v = dig(this.value).slice(0, 11);
+    this.value = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+    var mal = v.length === 11 && !cpfOk(v); this.className = mal ? 'mal' : ''; $('cpfm').textContent = mal ? 'CPF inválido. Confira os números.' : '';
+  };
+  $('form').onsubmit = enviar;
+}
+function dizer(t, ok) { $('msg').className = 'msg' + (ok ? ' ok' : ''); $('msg').innerHTML = t; }
+function enviar(ev) {
+  ev.preventDefault();
+  if (feito) return;
+  if (!cpfOk($('cpf').value)) { dizer('Preencha o CPF do responsável com os 11 números.'); $('cpf').focus(); return; }
+  if (!$('conc').checked) { dizer('Marque a declaração de concordância para continuar.'); $('conc').focus(); return; }
+  if (D.previa) { dizer('Isto é só uma prévia no seu computador. Nada foi enviado.', true); return; }
+  var d = { fase: D.fase, conferencia: D.conferencia, envio: ENVIO, confirmacao: true, navegador: navigator.userAgent };
+  ['razao', 'cnpj', 'nome', 'cpf', 'cargo', 'email', 'whatsapp'].forEach(function (k) { d[k] = $(k).value; });
+  $('ok').disabled = $('volta').disabled = true; $('ok').textContent = 'Registrando...'; dizer('Gerando o contrato. Isso leva alguns segundos.', true);
+  var solta = function (m) { $('ok').disabled = $('volta').disabled = false; $('ok').textContent = 'Aceitar a Fase ' + D.fase; dizer(h(m)); };
+  mandar(d, function (r) {
+    if (!r || !r.sucesso) return solta(r ? r.mensagem : 'Sem resposta. Tente de novo.');
+    feito = true;
+    EL.querySelectorAll('#form input').forEach(function (i) { i.disabled = true; });
+    $('ok').textContent = 'Aceite registrado';
+    dizer('<b>' + (r.teste ? 'Teste registrado (sem valor).' : 'Fase ' + D.fase + ' aceita. Muito obrigado!') + '</b><br>Código: ' + h(r.idAceite) +
+      (r.contratoUrl ? '<br><a href="' + h(r.contratoUrl) + '" target="_blank" rel="noopener">Abrir o contrato</a>' : ''), true);
+  }, function () { solta('A conexão falhou. Toque em aceitar de novo: o aceite não se repete.'); });
+}
+/* No Google fala direto com o código; no GitHub (API preenchida) vai pela internet. */
+function mandar(d, ok, falha) {
+  if (!API) return google.script.run.withSuccessHandler(ok).withFailureHandler(falha).processarAceite(d);
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(ok, falha);
+}
+function iniciar() {
+  if (!API) return desenhar();
+  var m = location.hash.match(/^#(\d+)-(\w+)$/), k = location.hash.match(/^#contrato-(\w+)$/);
+  var aviso = function (a, b) { D = { tela: 'aviso', titulo: a, texto: b }; desenhar(); };
+  if (!m && !k) return aviso('Link incompleto', 'Abra o link exatamente como você recebeu.');
+  aviso('Abrindo a proposta...', 'Isso leva alguns segundos.');
+  fetch(API + '?api=1&' + (k ? 'view=contrato&token=' + k[1] : 'fase=' + m[1] + '&c=' + m[2])).then(function (r) { return r.json(); }).then(function (r) { D = r; desenhar(); })
+    .catch(function () { aviso('Sem conexão', 'Não foi possível abrir agora. Confira a internet e tente de novo.'); EL.querySelector('.cx').insertAdjacentHTML('beforeend', '<button class="bt pri" onclick="location.reload()">Tentar de novo</button>'); });
+}
+if (API) onhashchange = function () { location.reload(); };
+function contrato() {
+  var r = D.registro, l = function (a, b) { return '<span><b>' + a + ':</b> ' + h(b) + '</span>'; };
+  EL.innerHTML = '<div class="barra np"><button class="bt" onclick="print()">Imprimir ou salvar em PDF</button></div>' + (r.teste ? '<div class="faixa">Documento de teste, sem valor.</div>' : '') +
+    '<article class="folha"><header><img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"><div><h1>Proposta Comercial e Contrato de Prestação de Serviços</h1>' + h(r.projeto) + '<br><b>Fase ' + r.fase + ': ' + h(r.nomeFase) + '</b> · versão ' + h(r.versao) + '</div></header>' +
+    clausulas(r.clausulas, 'h2') + '<div class="selo' + (r.teste ? ' t' : '') + '"><b class="q">' + (r.teste ? 'TESTE — SEM VALOR' : '✓ PROPOSTA ACEITA ELETRONICAMENTE') + '</b><div>' +
+    l('Responsável', r.responsavel.nome) + l('CPF', r.responsavel.cpf) + l('Empresa', r.empresa.razaoSocial) + l('CNPJ', r.empresa.cnpj) + l('Cargo', r.responsavel.cargo) + l('E-mail', r.responsavel.email) +
+    l('Data e hora (Brasília)', r.dataHora) + l('Código', r.idAceite) + '</div><p style="margin:10px 0 0">' + h(r.declaracao) + '</p><code>SHA-256 do PDF: ' + h(r.documento.sha256) + '</code></div>' + rodape() + '</article>';
+}
+iniciar();
+</script>
+</body>
+</html>
