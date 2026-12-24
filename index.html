@@ -178,7 +178,7 @@ function iniciar() {
   var aviso = function (a, b) { D = { tela: 'aviso', titulo: a, texto: b }; desenhar(); };
   if (!m && !k) return aviso('Link incompleto', 'Abra o link exatamente como você recebeu.');
   aviso('Abrindo a proposta...', 'Isso leva alguns segundos.');
-  fetch(API + '?api=1&' + (k ? 'view=contrato&token=' + k[1] : 'fase=' + m[1] + '&c=' + m[2])).then(function (r) { return r.json(); }).then(function (r) { D = r; desenhar(); })
+  fetch(API + '?api=1&' + (k ? 'view=contrato&token=' + k[1] : 'fase=' + m[1] + '&chave=' + m[2])).then(function (r) { return r.json(); }).then(function (r) { D = r; desenhar(); })
     .catch(function () { aviso('Sem conexão', 'Não foi possível abrir agora. Confira a internet e tente de novo.'); EL.querySelector('.cx').insertAdjacentHTML('beforeend', '<button class="bt pri" onclick="location.reload()">Tentar de novo</button>'); });
 }
 if (API) onhashchange = function () { location.reload(); };
