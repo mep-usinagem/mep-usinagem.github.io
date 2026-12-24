@@ -15,10 +15,10 @@
 body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input{font:inherit}
 .topo{background:#000;color:#fff}
-.topo>div{max-width:1060px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
-.topo img{height:58px;display:block}
+.topo>div{max-width:1060px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.topo .mr img{height:46px;display:block;margin-left:-4px}.topo .mr span{display:block;font-size:12px}
+.topo .cl{display:flex;align-items:center;gap:10px}.topo .cl img{height:44px;display:block}.topo .cl b{font-size:15px}
 .topo b{display:block;font-size:17px}.topo span{color:#b9bfc7;font-size:13px}
-.topo .fx{margin-left:auto;border:1px solid #4a515b;border-radius:99px;padding:5px 12px;color:#fff;white-space:nowrap}
 .faixa{background:#fff3cd;color:#5c4300;text-align:center;padding:8px 16px;font-weight:600;font-size:14px}
 .faixa button{margin:3px;padding:5px 12px;border:1px solid #b08a1e;border-radius:8px;background:#fff;cursor:pointer}
 .faixa button[aria-pressed=true]{background:#5c4300;color:#fff}
@@ -50,6 +50,8 @@ td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 .form label{font-size:13px;font-weight:600}
 .form input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:1px solid #aeb5bd;border-radius:9px;background:#fff}
 .form .mal{border-color:var(--er)}.form em{display:block;color:var(--er);font-style:normal;font-size:13px;min-height:20px}
+.form .larga{grid-column:1/-1}.form select,.form textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:1px solid #aeb5bd;border-radius:9px;background:#fff;font:inherit;font-weight:400}.form textarea{padding:10px 12px;min-height:88px;resize:vertical}
+.nota{margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--ok);border-radius:8px;background:#e9f7f0;color:#0e4f36}
 .conc{display:flex;gap:12px;margin-top:8px;padding:14px;border:1px solid #a9d9c2;border-radius:10px;background:#f0faf5;cursor:pointer}
 .conc input{width:20px;height:20px;flex:none;margin:2px 0 0}
 .acoes{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
@@ -59,16 +61,26 @@ td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 :focus-visible{outline:3px solid var(--lac);outline-offset:2px}
 .msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fdeceb;color:var(--er)}.msg.ok{background:#e9f7f0;color:var(--ok)}.msg:empty{display:none}
 .rod{text-align:center;color:var(--mu);font-size:13px;margin-top:34px}.rod i{display:block;font-family:Georgia,serif}
+.volta{display:inline-block;margin:0 0 12px;color:var(--la);font-weight:600;font-size:14px}
+.fale{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}.fale .bt,.ln .bt{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.bt.zap{background:#128c4a;border-color:#128c4a;color:#fff!important}.ln .bt.pri{color:#fff}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap}.ln>div:first-child{flex:1 1 300px;min-width:0}
+.fs{display:grid;gap:10px}.fs small{font-weight:700;color:var(--la)}
+.sit{display:inline-block;padding:3px 10px;border-radius:99px;background:#e6e9ed;color:#414a55;font-size:12px;font-weight:700;margin:8px 6px 0 0}
+.sit.ok{background:#e0f4ea;color:#0e5b3d}.sit.pe{background:#fff0cc;color:#6b4e00}.sit.an{background:#e1effa;color:#0b4f7d}.sit.at{background:#fdeceb;color:var(--er)}
+.rec{margin:10px 0 0!important;padding:9px 12px;border-left:3px solid #0b75a8;background:#f3f8fb;border-radius:6px;color:var(--ink)!important}
+.cod{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.cod input{height:46px;width:150px;padding:0 12px;border:1px solid #aeb5bd;border-radius:9px;font-size:20px;letter-spacing:4px;text-align:center}
+.par{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--li)}.par:last-child{border:0}.par b.v{font-variant-numeric:tabular-nums;text-align:right}.par span{color:var(--mu);font-size:13px}.par .sit{margin:0;justify-self:end;color:#414a55;font-size:12px}.par .sit.ok{color:#0e5b3d}.par .sit.at{color:var(--er)}.par .sit.pe{color:#6b4e00}
 .barra{position:sticky;top:0;background:#000;padding:10px;display:flex;gap:10px;justify-content:center}
 .folha{background:#fff;width:210mm;max-width:100%;margin:22px auto;padding:15mm 17mm;box-shadow:0 8px 30px #0002}
 .folha header{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--la);padding-bottom:12px;margin-bottom:14px}
-.folha header img{height:92px}.folha h1{font-size:21px;margin:0 0 4px}
+.folha header{justify-content:space-between}.folha header .mr img{height:54px;display:block;margin-left:-5px}.folha header .mr span{display:block;font-size:11px;color:var(--mu)}.folha header>img{height:62px}.pe{border-top:1px solid var(--li);margin-top:18px;padding-top:8px;text-align:center;font-size:11px;color:var(--mu)}.folha h1{font-size:21px;margin:0 0 4px}
 .folha h2{font-size:14px;margin:15px 0 4px;break-after:avoid}
 .folha p,.folha li{font-size:10.5pt;line-height:1.5;margin:0 0 6px}.folha ul{margin:0 0 6px;padding-left:20px}
 .selo{border:2px solid #3b9b72;border-radius:10px;padding:14px 16px;margin-top:20px;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .selo.t{border-color:#b08a1e}.selo b.q{display:block;color:var(--ok);font-size:15px;margin-bottom:8px}.selo.t b.q{color:#7a5a00}
 .selo div{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:12.5px}.selo code{display:block;margin-top:10px;font-size:11px;word-break:break-all}
-@media(max-width:800px){.grade,.cam,.duas,.form,.selo div{grid-template-columns:1fr}.capa{padding:22px 20px}.topo .fx{display:none}.folha{padding:22px 18px}}
+@media(max-width:800px){.grade,.cam,.duas,.form,.selo div{grid-template-columns:1fr}.capa{padding:22px 20px}.folha{padding:22px 18px}}
 @media print{.np{display:none!important}body{background:#fff}.folha{width:auto;margin:0;padding:0;box-shadow:none}@page{size:A4;margin:15mm}}
 </style>
 </head>
@@ -83,7 +95,17 @@ function h(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (
 function moeda(v) { return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 function data(i) { return i.split('-').reverse().join('/'); }
 function dig(v) { return String(v || '').replace(/\D/g, ''); }
-function rodape() { return '<div class="rod"><i>' + h(D.versiculo) + '</i>' + h(D.versiculoRef) + '<br>' + h(D.assinatura) + '</div>'; }
+var CHAVE = '';
+function zap(t) { var n = dig((D.contato || {}).whatsapp); return 'https://wa.me/' + (n.length < 12 ? '55' + n : n) + '?text=' + encodeURIComponent(t); }
+function fale() { var c = D.contato; return c ? '<div class="fale np"><a class="bt zap" target="_blank" rel="noopener" href="' + h(zap('Olá, Rogerinho! Estou falando sobre o projeto da MEP.')) + '">Falar com o Rogerinho</a><a class="bt" href="mailto:' + h(c.email) + '">Enviar e-mail</a></div>' : ''; }
+function marca() { var c = D.contato || {}; return '<div class="mr"><img src="' + D.marca + '" alt="' + h(c.nome) + '"><span>' + h(c.oficio) + '</span></div>'; }
+function topo(sub, volta) {
+  return '<div class="topo"><div>' + marca() + '<div class="cl"><img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"><div><b>' + h(D.projeto) + '</b><span>' + h(sub) + '</span></div></div></div></div>' +
+    (volta && CHAVE ? '<div style="max-width:1060px;margin:auto;padding:12px 20px 0"><a class="volta" style="margin:0" href="' + h(link('area')) + '">← Voltar para a sua área</a></div>' : '');
+}
+/* q: 'area' ou o número da fase */
+function link(q) { return API ? '#' + q + '-' + CHAVE : D.base + '?' + (q === 'area' ? 'area=1' : 'fase=' + q) + '&chave=' + CHAVE; }
+function rodape() { return '<div class="rod">' + (D.tela === 'contrato' ? '' : fale()) + '<i>' + h(D.versiculo) + '</i>' + h(D.versiculoRef) + '<br>' + h(D.assinatura) + (D.contato ? ' · <a style="color:inherit" href="https://' + h(D.contato.site) + '" target="_blank" rel="noopener">' + h(D.contato.site) + '</a>' : '') + '</div>'; }
 function clausulas(cs, tag) {
   return cs.map(function (c, i) {
     return '<' + tag + '>' + (i + 1) + '. ' + h(c.t) + '</' + tag + '>' + c.b.map(function (x) {
@@ -100,8 +122,10 @@ function cpfOk(v) {
 function desenhar() {
   if (D.tela === 'aviso') { EL.innerHTML = '<main><div class="cx" style="max-width:520px;margin:60px auto;text-align:center"><h1>' + h(D.titulo) + '</h1><p>' + h(D.texto) + '</p></div></main>'; return; }
   if (D.tela === 'contrato') return contrato();
+  if (D.tela === 'inicio') return inicio();
+  if (D.tela === 'area') return area();
   var c = D.comercial, ps = c.parcelas;
-  EL.innerHTML = '<div class="topo"><div><img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"><div><b>' + h(D.projeto) + '</b><span>Proposta comercial</span></div><span class="fx">Fase ' + D.fase + '</span></div></div>' +
+  EL.innerHTML = topo('Proposta comercial · Fase ' + D.fase, true) +
     (D.teste && !D.previa ? '<div class="faixa">Modo de teste: um aceite feito agora não tem valor.</div>' : '') +
     '<main><ol class="passos"><li>1. O que você recebe</li><li>2. Investimento e contrato</li><li>3. Aceite</li></ol>' +
     '<section data-e="1"><div class="capa"><small>Fase ' + D.fase + ' · ' + h(D.nome) + '</small><h1>' + h(D.chamada) + '</h1><p>' + h(D.resumo) + '</p></div>' +
@@ -119,16 +143,111 @@ function desenhar() {
     '<section data-e="3">' + formulario() + '</section>' + rodape() + '</main>';
   ir(1); ligar();
 }
+/* ---------- Área do cliente ---------- */
+function area() {
+  var pend = D.inicio.pode ? { q: 0, t: 'Falta o aceite de início', x: 'Confira os dados da empresa e como vamos trabalhar. Não gera cobrança.', b: 'Conferir e aceitar' } : null;
+  D.fases.forEach(function (f) { if (!pend && f.pode) pend = { q: f.n, t: 'A Fase ' + f.n + ' está pronta para o seu aceite', x: f.nome + '. Veja o que ela entrega, o valor e as datas.', b: 'Ver a proposta' }; });
+  var cor = { 'Em desenvolvimento': 'an', 'Em teste com você': 'pe', 'Entregue': 'ok' }, prontas = D.fases.filter(function (f) { return f.status === 'Entregue'; }).length;
+  EL.innerHTML = topo('Área da ' + D.fantasia) + (D.teste && !D.previa ? '<div class="faixa">Modo de teste: nada aqui tem valor ainda.</div>' : '') +
+    '<main><div class="capa"><small>Olá, ' + h(D.ola) + '</small><h1>' + h(pend ? pend.t : 'Nada pendente com você agora') + '</h1><p>' + h(pend ? pend.x : 'Quando uma fase estiver pronta para aceite, ela aparece aqui.') + '</p>' +
+      (pend ? '<div class="acoes" style="justify-content:flex-start"><a class="bt pri" style="margin:0;display:inline-flex;align-items:center;text-decoration:none" href="' + h(link(pend.q)) + '">' + pend.b + '</a></div>' : '') + '</div>' +
+    '<h2>Andamento</h2><p class="fora" style="margin:0 0 10px">' + (prontas ? prontas + ' de ' + D.fases.length + ' fases entregues.' : 'O projeto tem ' + D.fases.length + ' fases previstas.') + '</p><div class="fs">' +
+      '<div class="cx ln"><div><small>Início</small><h3>Dados e forma de trabalho</h3>' + chip(D.inicio.aceito ? 'Aceito em ' + D.inicio.aceito : D.inicio.pode ? 'Aguardando seu aceite' : 'Em preparação', D.inicio.aceito ? 'ok' : D.inicio.pode ? 'pe' : '') + '</div><a class="bt" href="' + h(link(0)) + '">Ver</a></div>' +
+      D.fases.map(function (f) {
+        return '<div class="cx ln"><div><small>Fase ' + f.n + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p>' +
+          chip(f.aceita ? 'Aceita em ' + f.aceita : f.pode ? 'Aguardando seu aceite' : 'A combinar', f.aceita ? 'ok' : f.pode ? 'pe' : '') + (f.status ? chip(f.status, cor[f.status]) : f.aceita ? chip('Não iniciada') : '') +
+          (f.recado ? '<p class="rec">' + h(f.recado) + (f.em ? ' <span style="color:var(--mu)">(' + h(f.em) + ')</span>' : '') + '</p>' : '') + '</div><a class="bt' + (f.pode ? ' pri" style="margin:0' : '') + '" href="' + h(link(f.n)) + '">' + (f.pode ? 'Ver e aceitar' : 'Ver a proposta') + '</a></div>';
+      }).join('') + '</div>' +
+    '<h2>Pagamentos e contratos</h2><div class="cx" id="priv"></div>' + rodape() + '</main>';
+  var s = guardado(); trancado();
+  if (s && !D.previa) { $('priv').innerHTML = '<p>Abrindo...</p>'; pedir({ acao: 'abrir', sessao: s }, aberto, function (m, r) { if (r && r.expirou) guardar(''); trancado(r && r.expirou ? '' : m); }); }
+}
+function chip(t, c) { return '<span class="sit ' + (c || '') + '">' + h(t) + '</span>'; }
+function guardado() { try { return localStorage.getItem('mepArea') || ''; } catch (e) { return ''; } }
+function guardar(s) { try { s ? localStorage.setItem('mepArea', s) : localStorage.removeItem('mepArea'); } catch (e) {} }
+function pedir(d, ok, falha) {
+  if (D.previa) return falha('Isto é só uma prévia no seu computador.');
+  d.chave = CHAVE;
+  mandar(d, function (r) { r && r.sucesso ? ok(r) : falha(r ? r.mensagem : 'Sem resposta. Tente de novo.', r); }, function () { falha('A conexão falhou. Tente de novo.'); });
+}
+function trancado(m) {
+  $('priv').innerHTML = '<p>Para proteger seus dados, esta parte abre com um código enviado para <b>' + h(D.codigoPara) + '</b>.</p><div class="cod"><button class="bt pri" style="margin:0" id="bcod">Receber o código</button></div><div id="msg" class="msg" role="status">' + h(m || '') + '</div>';
+  $('bcod').onclick = function () {
+    this.disabled = true; dizer('Enviando...', true);
+    pedir({ acao: 'codigo' }, function (r) { digitar('Código enviado para ' + r.para + '. Se não chegar, olhe a caixa de spam.'); }, function (m) { /já enviamos/i.test(m) ? digitar(m) : ($('bcod').disabled = false, dizer(h(m))); });
+  };
+}
+function digitar(m) {
+  $('priv').innerHTML = '<form id="fcod"><label for="cod">Digite os 6 números do código</label><div class="cod"><input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="bt pri" style="margin:0" id="bent">Abrir</button><button type="button" class="bt" id="bout">Pedir outro</button></div><div id="msg" class="msg ok" role="status">' + h(m) + '</div></form>';
+  $('cod').focus(); $('bout').onclick = function () { trancado(); };
+  $('fcod').onsubmit = function (e) {
+    e.preventDefault(); if (dig($('cod').value).length !== 6) return dizer('O código tem 6 números.');
+    $('bent').disabled = true; dizer('Conferindo...', true);
+    pedir({ acao: 'entrar', codigo: $('cod').value }, function (r) { guardar(r.sessao); aberto(r); }, function (m) { $('bent').disabled = false; dizer(h(m)); });
+  };
+}
+function aberto(r) {
+  var cor = { 'Paga': 'ok', 'Em aberto': 'at', 'Vence hoje': 'pe', 'Aguardando sua aprovação': 'pe' };
+  $('priv').innerHTML = '<h3>Parcelas</h3>' + (r.parcelas.length ? r.parcelas.map(function (p) {
+      return '<div class="par"><b>' + h(p.fase) + '</b><b class="v">' + moeda(p.valor) + '</b><span>' + h(p.parcela) + (p.vencimento ? ' · vencimento ' + data(p.vencimento) : '') + '</span>' + chip(p.situacao + (p.situacao === 'Paga' && p.pagoEm ? ' em ' + data(p.pagoEm) : ''), cor[p.situacao]) + '</div>';
+    }).join('') + '<p style="margin-top:12px">PIX: <b>' + h(r.pix) + '</b><br>Favorecido: ' + h(r.favorecido) + '</p>' : '<p>Nenhuma parcela ainda. Elas aparecem depois do aceite de cada fase.</p>') +
+    '<h3 style="margin-top:22px">Contratos aceitos</h3>' + (r.documentos.length ? r.documentos.map(function (d) {
+      return '<div class="ln" style="padding:10px 0;border-bottom:1px solid var(--li)"><div><b>' + h(d.nome) + '</b>' + (d.teste ? ' (teste)' : '') + '<br><span style="color:var(--mu);font-size:13px">' + h(d.quando) + ' · ' + h(d.codigo) + '</span></div><a class="bt" target="_blank" rel="noopener" href="' + h(API ? '#contrato-' + d.token : D.base + '?view=contrato&token=' + d.token) + '">Abrir, imprimir ou salvar</a></div>';
+    }).join('') : '<p>Nenhum contrato aceito ainda.</p>') +
+    '<div class="acoes"><button class="bt" id="sair">Sair deste aparelho</button></div>';
+  $('sair').onclick = function () { pedir({ acao: 'sair', sessao: guardado() }, function () {}, function () {}); guardar(''); trancado(); };
+}
+function inicio() {
+  var cx = function (t, x) { return '<div class="cx"><h3>' + t + '</h3><p>' + x + '</p></div>'; };
+  EL.innerHTML = topo('Início do projeto', true) +
+    (D.teste && !D.previa ? '<div class="faixa">Modo de teste: um aceite feito agora não tem valor.</div>' : '') +
+    '<main><ol class="passos"><li>1. Como vamos trabalhar</li><li>2. Texto completo</li><li>3. Conferir e aceitar</li></ol>' +
+    '<section data-e="1"><div class="capa"><small>Primeiro passo</small><h1>Vamos começar com tudo combinado.</h1><p>Aqui você confere os dados da empresa, vê como o trabalho funciona e quais fases estão previstas.</p></div>' +
+      '<p class="nota"><b>Este aceite não gera cobrança</b> e não obriga a contratar as fases. Cada fase terá valor, parcelas e aceite próprios.</p>' +
+      '<h2>Como o trabalho funciona</h2><div class="grade">' +
+        cx('Uma fase de cada vez', 'Você só aceita uma fase depois de ver o que ela entrega, o valor e as datas.') +
+        cx('Preço fechado', 'O valor da fase não muda no meio do caminho por causa das horas de trabalho.') +
+        cx('Você confere', 'A entrega é feita em etapas, testada antes e conferida por você.') +
+        cx('Correção sem custo', 'Falha ligada ao que foi contratado é corrigida sem cobrança.') +
+        cx('Pedidos extras', 'O que ficar fora da fase é orçado antes, com base em ' + h(D.valorHora) + ' por hora, e só começa com a sua aprovação.') +
+        cx('Seus dados são seus', 'Sigilo sobre clientes e preços. Você pode pedir uma cópia quando quiser.') + '</div>' +
+      '<h2>Fases previstas</h2><div class="cam">' + D.fases.map(function (f) { return '<div class="cx"><small>Fase ' + f.n + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p></div>'; }).join('') + '</div>' +
+      '<p class="fora">A ordem ainda pode mudar. No último passo você diz qual é a mais urgente.</p>' +
+      '<div class="acoes"><button class="bt pri" data-ir="2">Continuar</button></div></section>' +
+    '<section data-e="2"><h2>Texto completo</h2><div class="cx ler" tabindex="0" aria-label="Texto do aceite">' + clausulas(D.clausulas, 'h3') + '</div>' +
+      '<div class="acoes"><button class="bt" data-ir="1">Voltar</button><button class="bt pri" data-ir="3">Conferir os dados</button></div></section>' +
+    '<section data-e="3">' + formularioInicio() + '</section>' + rodape() + '</main>';
+  ir(1); ligar();
+}
+function campo(id, r, v, x, larga) { return '<label' + (larga ? ' class="larga"' : '') + '>' + r + '<input id="' + id + '" value="' + h(v) + '" ' + (x || '') + '></label>'; }
+var CPF = '<label>CPF do responsável<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="cpfm"><em id="cpfm"></em></label>';
+function formularioInicio() {
+  var caixa = function (t, x) { return '<div class="cx"><h2 style="margin-top:0">' + t + '</h2><p>' + x + '</p></div><div class="acoes"><button class="bt" data-ir="2">Voltar</button></div>'; };
+  if (D.aceita) return caixa('O início do projeto já foi aceito', 'O documento foi enviado por e-mail no dia do aceite.');
+  if (!D.podeAceitar) return caixa('Aceite ainda não liberado', 'Assim que estiver liberado, os dados aparecem aqui para você conferir.');
+  var c = D.cliente, op = function (l) { return l.map(function (o) { return '<option value="' + o[0] + '">' + h(o[1]) + '</option>'; }).join(''); }, num = function (a, b, s) { var l = []; for (; a <= b; a++) l.push([a, a + s]); return l; };
+  return '<form id="form" novalidate><div class="cx"><h2 style="margin-top:0">Confira os dados da empresa</h2><p>Já deixamos preenchido. Corrija o que estiver errado.</p><div class="form" style="margin-top:12px">' +
+    campo('razao', 'Razão social', c.razaoSocial) + campo('cnpj', 'CNPJ', c.cnpj, 'inputmode="numeric"') + campo('endereco', 'Endereço completo, com CEP', c.endereco, '', true) +
+    campo('nome', 'Nome do responsável', c.responsavel, 'autocomplete="name"') + CPF + campo('cargo', 'Cargo', c.cargo) + campo('whatsapp', 'WhatsApp', c.whatsapp, 'inputmode="tel"') +
+    campo('email', 'E-mail que recebe os contratos e lembretes', c.email, 'type="email"', true) + '</div></div>' +
+    '<div class="cx" style="margin-top:12px"><h2 style="margin-top:0">O que é melhor para você?</h2><p>São sugestões para montar as propostas. Pode deixar em branco.</p><div class="form" style="margin-top:12px">' +
+    '<label class="larga">Fase mais urgente<select id="urgente">' + op([['', 'A combinar']].concat(D.fases.map(function (f) { return [f.n, 'Fase ' + f.n + ': ' + f.nome]; }))) + '</select></label>' +
+    '<label>Em quantas parcelas prefere pagar<select id="parcelas">' + op([['', 'A combinar']].concat(num(1, 12, 'x'))) + '</select></label>' +
+    '<label>Melhor dia para vencimento<select id="dia">' + op([['', 'A combinar']].concat(num(1, 31, ''))) + '</select></label>' +
+    '<label class="larga">Alguma observação<textarea id="observacao" maxlength="1000"></textarea></label></div></div>' +
+    '<label class="conc"><input type="checkbox" id="conc"><span>' + h(D.declaracao) + '</span></label>' +
+    '<div id="msg" class="msg" role="status"></div><div class="acoes"><button type="button" class="bt" id="volta" data-ir="2">Voltar</button><button class="bt pri" id="ok">' + ACEITAR() + '</button></div></form>';
+}
+function ACEITAR() { return D.fase ? 'Aceitar a Fase ' + D.fase : 'Está certo, podemos começar'; }
 function formulario() {
   if (D.aceita) return '<div class="cx"><h2 style="margin-top:0">Esta fase já foi aceita</h2><p>O contrato foi enviado por e-mail no dia do aceite.</p></div><div class="acoes"><button class="bt" data-ir="2">Voltar</button></div>';
   if (!D.podeAceitar) return '<div class="cx"><h2 style="margin-top:0">Aceite ainda não liberado</h2><p>' + (D.comercial.completo ? 'Esta fase ainda não foi liberada para aceite.' : 'Falta combinar valor, parcelas e datas. Assim que estiver tudo certo, o aceite aparece aqui.') + '</p></div><div class="acoes"><button class="bt" data-ir="2">Voltar</button></div>';
-  var c = D.cliente, f = function (id, r, v, x) { return '<label>' + r + '<input id="' + id + '" value="' + h(v) + '" ' + (x || '') + '></label>'; };
+  var c = D.cliente, f = campo;
   return '<form class="cx" id="form" novalidate><h2 style="margin-top:0">Aceite eletrônico da Fase ' + D.fase + '</h2><div class="form">' +
     f('razao', 'Razão social', c.razaoSocial) + f('cnpj', 'CNPJ', c.cnpj, 'inputmode="numeric"') + f('nome', 'Nome do responsável', c.responsavel, 'autocomplete="name"') +
-    '<label>CPF do responsável<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="cpfm"><em id="cpfm"></em></label>' +
-    f('cargo', 'Cargo', c.cargo) + f('email', 'E-mail que recebe o contrato e os lembretes', c.email, 'type="email"') + f('whatsapp', 'WhatsApp (opcional)', '', 'inputmode="tel"') + '</div>' +
+    CPF + f('cargo', 'Cargo', c.cargo) + f('email', 'E-mail que recebe o contrato e os lembretes', c.email, 'type="email"') + f('whatsapp', 'WhatsApp (opcional)', '', 'inputmode="tel"') + '</div>' +
     '<label class="conc"><input type="checkbox" id="conc"><span>' + h(D.declaracao) + '</span></label>' +
-    '<div id="msg" class="msg" role="status"></div><div class="acoes"><button type="button" class="bt" id="volta" data-ir="2">Voltar</button><button class="bt pri" id="ok">Aceitar a Fase ' + D.fase + '</button></div></form>';
+    '<div id="msg" class="msg" role="status"></div><div class="acoes"><button type="button" class="bt" id="volta" data-ir="2">Voltar</button><button class="bt pri" id="ok">' + ACEITAR() + '</button></div></form>';
 }
 function ir(n) {
   if (feito) return;
@@ -155,16 +274,16 @@ function enviar(ev) {
   if (!$('conc').checked) { dizer('Marque a declaração de concordância para continuar.'); $('conc').focus(); return; }
   if (D.previa) { dizer('Isto é só uma prévia no seu computador. Nada foi enviado.', true); return; }
   var d = { fase: D.fase, conferencia: D.conferencia, envio: ENVIO, confirmacao: true, navegador: navigator.userAgent };
-  ['razao', 'cnpj', 'nome', 'cpf', 'cargo', 'email', 'whatsapp'].forEach(function (k) { d[k] = $(k).value; });
-  $('ok').disabled = $('volta').disabled = true; $('ok').textContent = 'Registrando...'; dizer('Gerando o contrato. Isso leva alguns segundos.', true);
-  var solta = function (m) { $('ok').disabled = $('volta').disabled = false; $('ok').textContent = 'Aceitar a Fase ' + D.fase; dizer(h(m)); };
+  ['razao', 'cnpj', 'nome', 'cpf', 'cargo', 'email', 'whatsapp', 'endereco', 'urgente', 'parcelas', 'dia', 'observacao'].forEach(function (k) { if ($(k)) d[k] = $(k).value; });
+  $('ok').disabled = $('volta').disabled = true; $('ok').textContent = 'Registrando...'; dizer('Gerando o documento. Isso leva alguns segundos.', true);
+  var solta = function (m) { $('ok').disabled = $('volta').disabled = false; $('ok').textContent = ACEITAR(); dizer(h(m)); };
   mandar(d, function (r) {
     if (!r || !r.sucesso) return solta(r ? r.mensagem : 'Sem resposta. Tente de novo.');
     feito = true;
-    EL.querySelectorAll('#form input').forEach(function (i) { i.disabled = true; });
+    EL.querySelectorAll('#form input,#form select,#form textarea').forEach(function (i) { i.disabled = true; });
     $('ok').textContent = 'Aceite registrado';
-    dizer('<b>' + (r.teste ? 'Teste registrado (sem valor).' : 'Fase ' + D.fase + ' aceita. Muito obrigado!') + '</b><br>Código: ' + h(r.idAceite) +
-      (r.contratoUrl ? '<br><a href="' + h(r.contratoUrl) + '" target="_blank" rel="noopener">Abrir o contrato</a>' : ''), true);
+    dizer('<b>' + (r.teste ? 'Teste registrado (sem valor).' : (D.fase ? 'Fase ' + D.fase + ' aceita' : 'Tudo certo, podemos começar') + '. Muito obrigado!') + '</b><br>Código: ' + h(r.idAceite) +
+      (r.contratoUrl ? '<br><a href="' + h(r.contratoUrl) + '" target="_blank" rel="noopener">Abrir o documento</a>' : '') + (CHAVE ? '<br><a href="' + h(link('area')) + '">Ir para a sua área</a>' : ''), true);
   }, function () { solta('A conexão falhou. Toque em aceitar de novo: o aceite não se repete.'); });
 }
 /* No Google fala direto com o código; no GitHub (API preenchida) vai pela internet. */
@@ -173,22 +292,23 @@ function mandar(d, ok, falha) {
   fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(ok, falha);
 }
 function iniciar() {
-  if (!API) return desenhar();
-  var m = location.hash.match(/^#(\d+)-(\w+)$/), k = location.hash.match(/^#contrato-(\w+)$/);
+  if (!API) { CHAVE = D.chave || ''; return desenhar(); }
+  var m = location.hash.match(/^#(\d+|area)-(\w+)$/), k = location.hash.match(/^#contrato-(\w+)$/);
   var aviso = function (a, b) { D = { tela: 'aviso', titulo: a, texto: b }; desenhar(); };
   if (!m && !k) return aviso('Link incompleto', 'Abra o link exatamente como você recebeu.');
-  aviso('Abrindo a proposta...', 'Isso leva alguns segundos.');
-  fetch(API + '?api=1&' + (k ? 'view=contrato&token=' + k[1] : 'fase=' + m[1] + '&chave=' + m[2])).then(function (r) { return r.json(); }).then(function (r) { D = r; desenhar(); })
+  CHAVE = m && !k ? m[2] : '';
+  aviso('Abrindo...', 'Isso leva alguns segundos.');
+  fetch(API + '?api=1&' + (k ? 'view=contrato&token=' + k[1] : (m[1] === 'area' ? 'area=1' : 'fase=' + m[1]) + '&chave=' + m[2])).then(function (r) { return r.json(); }).then(function (r) { D = r; desenhar(); })
     .catch(function () { aviso('Sem conexão', 'Não foi possível abrir agora. Confira a internet e tente de novo.'); EL.querySelector('.cx').insertAdjacentHTML('beforeend', '<button class="bt pri" onclick="location.reload()">Tentar de novo</button>'); });
 }
 if (API) onhashchange = function () { location.reload(); };
 function contrato() {
   var r = D.registro, l = function (a, b) { return '<span><b>' + a + ':</b> ' + h(b) + '</span>'; };
   EL.innerHTML = '<div class="barra np"><button class="bt" onclick="print()">Imprimir ou salvar em PDF</button></div>' + (r.teste ? '<div class="faixa">Documento de teste, sem valor.</div>' : '') +
-    '<article class="folha"><header><img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"><div><h1>Proposta Comercial e Contrato de Prestação de Serviços</h1>' + h(r.projeto) + '<br><b>Fase ' + r.fase + ': ' + h(r.nomeFase) + '</b> · versão ' + h(r.versao) + '</div></header>' +
-    clausulas(r.clausulas, 'h2') + '<div class="selo' + (r.teste ? ' t' : '') + '"><b class="q">' + (r.teste ? 'TESTE — SEM VALOR' : '✓ PROPOSTA ACEITA ELETRONICAMENTE') + '</b><div>' +
+    '<article class="folha"><header>' + marca() + '<img src="' + D.logo + '" alt="Logotipo da MEP Usinagem"></header><div><h1>' + (r.fase ? 'Proposta Comercial e Contrato de Prestação de Serviços' : 'Aceite de Início do Projeto') + '</h1>' + h(r.projeto) + '<br><b>' + (r.fase ? 'Fase ' + r.fase + ': ' + h(r.nomeFase) : 'Início do projeto') + '</b> · versão ' + h(r.versao) + '</div>' +
+    clausulas(r.clausulas, 'h2') + '<div class="selo' + (r.teste ? ' t' : '') + '"><b class="q">' + (r.teste ? 'TESTE — SEM VALOR' : '✓ ACEITO ELETRONICAMENTE') + '</b><div>' +
     l('Responsável', r.responsavel.nome) + l('CPF', r.responsavel.cpf) + l('Empresa', r.empresa.razaoSocial) + l('CNPJ', r.empresa.cnpj) + l('Cargo', r.responsavel.cargo) + l('E-mail', r.responsavel.email) +
-    l('Data e hora (Brasília)', r.dataHora) + l('Código', r.idAceite) + '</div><p style="margin:10px 0 0">' + h(r.declaracao) + '</p><code>SHA-256 do PDF: ' + h(r.documento.sha256) + '</code></div>' + rodape() + '</article>';
+    l('Data e hora (Brasília)', r.dataHora) + l('Código', r.idAceite) + '</div><p style="margin:10px 0 0">' + h(r.declaracao) + '</p><code>SHA-256 do PDF: ' + h(r.documento.sha256) + '</code></div>' + rodape() + (D.contato ? '<div class="pe">' + [D.contato.nome, D.contato.whatsapp, D.contato.email, D.contato.site].map(h).join(' · ') + '</div>' : '') + '</article>';
 }
 iniciar();
 </script>
