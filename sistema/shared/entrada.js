@@ -8,7 +8,7 @@ const Entrada = (() => {
   function vestir(m) {
     if (m) { marca = { ...marca, ...m }; try { localStorage.setItem('mep_marca', JSON.stringify(marca)); } catch (e) {} }
     const r = document.documentElement.style; r.setProperty('--nav', marca.corTopo); r.setProperty('--navt', sobre(marca.corTopo)); r.setProperty('--ac', marca.corAcao); r.setProperty('--act', sobre(marca.corAcao));
-    r.setProperty('--la', (marca.logoAlt || 48) + 'px'); document.title = marca.empresa + ' – ' + marca.subtitulo; document.querySelectorAll('.top .logo, .ent .logo').forEach(l => l.innerHTML = logo());
+    r.setProperty('--la', (marca.logoAlt || 48) + 'px'); document.title = marca.empresa + ' – ' + marca.subtitulo; document.querySelectorAll('.top .logo, .lado .logo, .ent .logo').forEach(l => l.innerHTML = logo()); document.querySelectorAll('.lado').forEach(l => { l.dataset.ini = marca.empresa.trim().slice(0, 1).toUpperCase(); l.classList.toggle('comlogo', !!marca.logo); });
   }
   // Sem logo, o nome aparece sempre.
   const logo = () => marca.logo && marca.logoNome === false ? `<img src="${h(marca.logo)}" alt="${h(marca.empresa)}">` : `${marca.logo ? `<img src="${h(marca.logo)}" alt="">` : ''}<span>${h(marca.empresa)}<small>${h(marca.subtitulo)}</small></span>`;

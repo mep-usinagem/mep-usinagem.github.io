@@ -2,7 +2,9 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
-<title>MEP Usinagem – Carga Máquina</title><link rel="icon" href="data:,"><link rel="stylesheet" href="shared/estilo.css"></head><body class="fora">
-<div class="top"><div class="tin"><div class="logo"></div><nav aria-label="Telas"></nav><div class="acoes"><span id="sit" role="status"></span><button class="bt" data-a="conta" id="conta"></button></div></div></div>
-<main></main><div id="entrada"></div><dialog></dialog><input type="file" id="arq" accept=".xlsx" hidden><input type="file" id="arqlogo" accept="image/png,image/jpeg,image/webp" hidden>
-<script src="shared/config.js"></script><script src="shared/motor.js"></script><script src="shared/excel.js"></script><script src="shared/jszip.min.js"></script><script src="shared/nuvem.js"></script><script src="shared/entrada.js"></script><script src="painel.js"></script></body></html>
+<title>MEP Usinagem – Carga Máquina</title><link rel="icon" href="data:,"><script src="shared/visual.js"></script><link rel="stylesheet" href="shared/estilo.css"><link rel="stylesheet" href="painel.css"></head><body class="fora">
+<aside class="lado" id="lado"><div class="logo"></div><nav aria-label="Telas"></nav><div class="pe"><button class="it" data-a="conta" id="conta"></button><button class="it" data-a="recolher" id="recolher"></button></div></aside>
+<button class="fundo" data-a="menu" aria-label="Fechar o menu" tabindex="-1"></button>
+<div class="corpo"><div class="barra"><button class="ib" data-a="menu" id="hamb" aria-label="Abrir o menu" aria-controls="lado" aria-expanded="false"></button><span id="onde"></span><span id="sit" role="status"></span><button class="ib" data-tm=""></button></div>
+<main></main></div><div id="entrada"></div><dialog></dialog><input type="file" id="arq" accept=".xlsx" hidden><input type="file" id="arqlogo" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="shared/config.js"></script><script src="shared/motor.js"></script><script src="shared/excel.js"></script><script src="shared/jszip.min.js"></script><script src="shared/nuvem.js"></script><script src="shared/entrada.js"></script><script src="ajuda.js"></script><script src="painel.js"></script></body></html>
