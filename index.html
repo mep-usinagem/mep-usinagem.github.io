@@ -212,7 +212,7 @@ function inicio() {
         cx('Preço fechado', 'O valor da fase não muda no meio do caminho por causa das horas de trabalho.') +
         cx('Você confere', 'A entrega é feita em etapas, testada antes e conferida por você.') +
         cx('Correção sem custo', 'Falha ligada ao que foi contratado é corrigida sem cobrança.') +
-        cx('Pedidos extras', 'O que ficar fora da fase é orçado antes, com base em ' + h(D.valorHora) + ' por hora, e só começa com a sua aprovação.') +
+        cx('Pedidos extras', 'O que ficar fora da fase é orçado à parte, com o valor informado antes, e só começa com a sua aprovação.') +
         cx('Estrutura', 'Começamos em hospedagem gratuita, que tem limites. Se precisar de uma estrutura paga, o custo é da ' + h(D.cliente.fantasia) + ', aprovado antes.') +
         cx('Seus dados são seus', 'Sigilo sobre clientes e preços. Você pode pedir uma cópia quando quiser.') + '</div>' +
       '<h2>Fases previstas</h2><div class="cam">' + D.fases.map(function (f) { return '<div class="cx"><small>Fase ' + f.n + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p></div>'; }).join('') + '</div>' +
