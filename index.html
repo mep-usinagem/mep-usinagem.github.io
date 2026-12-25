@@ -42,6 +42,7 @@ h2{font-size:19px;margin:24px 0 10px}
 .preco{background:linear-gradient(145deg,var(--pt),var(--g2));color:#fff;border-radius:14px;padding:24px}
 .preco b{display:block;font-size:clamp(28px,4.5vw,40px);line-height:1.15;margin:6px 0}
 .preco p{margin:8px 0 0;color:#d0d5db;font-size:14px}
+.preco .cheio{margin:6px 0 0}.preco .cheio s{opacity:.75}
 table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid var(--li)}tr:last-child td{border:0}
 td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .ler{max-height:420px;overflow:auto}
@@ -134,10 +135,12 @@ function desenhar() {
       '<h2>O caminho completo</h2><div class="cam">' + D.fases.map(function (f) { return '<div class="cx' + (f.n === D.fase ? ' aq' : '') + '"><small>Fase ' + f.n + (f.n === D.fase ? ' (esta)' : '') + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p></div>'; }).join('') + '</div>' +
       '<p class="fora">Cada fase tem aceite próprio. Aceitar esta não obriga a contratar as próximas.</p>' +
       '<div class="acoes"><button class="bt pri" data-ir="2">Ver investimento</button></div></section>' +
-    '<section data-e="2"><div class="duas"><div class="preco">Investimento da Fase ' + D.fase + '<b>' + (c.completo ? moeda(c.valor) : 'A combinar') + '</b>' +
-        (c.completo ? (ps.length === 1 ? 'Parcela única' : 'Em ' + ps.length + ' parcelas') + '<p>Sem mensalidade.' + (c.cascata ? ' As parcelas começam depois da última parcela da fase anterior.' : '') + '</p>' : '<p>Valor, parcelas e datas ainda serão combinados.</p>') + '</div>' +
+    '<section data-e="2"><div class="duas"><div class="preco">Investimento da Fase ' + D.fase + '' + (c.cheio ? '<p class="cheio"><s>' + moeda(c.cheio) + '</s> com cortesia de ' + moeda(c.cortesia) + '</p>' : '') + '<b>' + (c.completo ? moeda(c.valor) : 'A combinar') + '</b>' +
+        (c.completo ? (ps.length === 1 ? 'Parcela única' : 'Em ' + ps.length + ' parcelas') + '<p>Sem mensalidade.' + (c.cascata ? ' As parcelas começam depois da última parcela da fase anterior.' : '') + (c.cheio ? ' A cortesia vale só para esta fase.' : '') + '</p>' : '<p>Valor, parcelas e datas ainda serão combinados.</p>') + '</div>' +
       '<div class="cx">' + (c.completo ? '<table>' + ps.map(function (p) { return '<tr><td>' + p.n + 'ª parcela</td><td>' + data(p.vencimento) + '</td><td>' + moeda(p.valor) + '</td></tr>'; }).join('') + '</table>' :
         '<h3>Como vai funcionar</h3><p>Depois de combinados, os vencimentos aparecem aqui, um por linha. Se o pagamento for em cascata, uma fase só começa a ser paga quando a anterior terminar.</p>') + '</div></div>' +
+      (c.seguinte ? '<div class="cx nota"><b>As parcelas de uma fase não se somam às da outra.</b> Se você contratar a Fase ' + c.seguinte.n + ', ela só começa a ser paga em ' + data(c.seguinte.inicio) + ', depois da última parcela desta, mesmo que o trabalho comece antes.</div>' : c.previsao ? '<div class="cx nota"><b>Pagamento em cascata.</b> Se for contratada, a 1ª parcela desta fase fica para ' + data(c.previsao) + ', depois da última parcela da fase anterior.</div>' : '') +
+      '<p class="fora"><b>Sobre a estrutura:</b> o sistema começa em hospedagem gratuita, que tem limites. Se crescer e precisar de servidor, banco de dados ou hospedagem paga, o custo é da ' + h(D.cliente.fantasia) + ', sempre avisado e aprovado antes. Cuidado contínuo da estrutura só com mensalidade opcional, à parte.</p>' +
       '<h2>Contrato completo</h2><div class="cx ler" tabindex="0" aria-label="Texto do contrato">' + clausulas(D.clausulas, 'h3') + '</div>' +
       '<div class="acoes"><button class="bt" data-ir="1">Voltar</button><button class="bt pri" data-ir="3">Ir para o aceite</button></div></section>' +
     '<section data-e="3">' + formulario() + '</section>' + rodape() + '</main>';
@@ -210,6 +213,7 @@ function inicio() {
         cx('Você confere', 'A entrega é feita em etapas, testada antes e conferida por você.') +
         cx('Correção sem custo', 'Falha ligada ao que foi contratado é corrigida sem cobrança.') +
         cx('Pedidos extras', 'O que ficar fora da fase é orçado antes, com base em ' + h(D.valorHora) + ' por hora, e só começa com a sua aprovação.') +
+        cx('Estrutura', 'Começamos em hospedagem gratuita, que tem limites. Se precisar de uma estrutura paga, o custo é da ' + h(D.cliente.fantasia) + ', aprovado antes.') +
         cx('Seus dados são seus', 'Sigilo sobre clientes e preços. Você pode pedir uma cópia quando quiser.') + '</div>' +
       '<h2>Fases previstas</h2><div class="cam">' + D.fases.map(function (f) { return '<div class="cx"><small>Fase ' + f.n + '</small><h3>' + h(f.nome) + '</h3><p>' + h(f.chamada) + '</p></div>'; }).join('') + '</div>' +
       '<p class="fora">A ordem ainda pode mudar. No último passo você diz qual é a mais urgente.</p>' +
