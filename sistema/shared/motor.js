@@ -8,6 +8,12 @@ const concl=p=>up(p.status)==='CONCLUÍDO';
 const horasTurno=t=>(!isN(t.ini)||!isN(t.fim))?null:(t.fim-t.ini+(t.fim<t.ini?1:0))*24-n0(t.int)/60;
 const horasPedido=p=>{const pad=p.usar==='Padrão';
   return (pad&&isN(p.sp)?p.sp:n0(p.se))+(pad&&isN(p.cp)?p.cp*n0(p.qtd)/60:n0(p.ue))};
+/* Horas já trabalhadas num pedido em aberto. f vem do servidor: {t: trechos [início, fim ou null], q: peças entregues}.
+   Só entra o que foi feito antes do dia "ref", porque a capacidade desse dia conta inteira. "Horas reais" digitadas num pedido em aberto valem como já feitas; fica o maior dos dois. */
+function horasFeitas(p,f,ref){const d=new Date((ref-25569)*864e5),z=new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()).getTime();let t=0;
+  for(const [a,b] of f?.t||[])t+=Math.max(0,Math.min(b??z,z)-a)/36e5;return Math.max(0,n0(p.real),t)}
+/* O que ainda ocupa a máquina. Se houve entrega parcial, nunca menos que a parte das peças que faltam. */
+function horasFalta(p,f,h,feitas){const q=n0(f?.q),n=n0(p.qtd);return Math.max(0,h-feitas,q>0&&q<n?h*(1-q/n):0)}
 function diaTermino(acum,fila){let k=0;const v=fila-0.0001;while(k<N&&acum[k]<=v)k++;return k+1}
 const util=(s,fer)=>dow(s)<5&&!fer.has(s);
 function diasUteis(a,b,fer){let c=0;for(let d=a;d<=b;d++)if(util(d,fer))c++;return c}
@@ -36,23 +42,23 @@ function calcular(st){
     return {i,m,sig,ativa,semana,uteis:ativa?semana*ef:0,capDia,dia,acum,verif}});
   const achar=s=>maqs.find(x=>x.sig===up(s)&&x.sig);
   const filas={};
-  const peds=st.pedidos.map(p=>{const r={p,h:null,fila:null,dias:null,fim:null,sit:'',desvio:null};if(!p.maq)return r;
+  const peds=st.pedidos.map(p=>{const r={p,h:null,falta:0,feitas:0,passou:false,fila:null,dias:null,fim:null,sit:'',desvio:null};if(!p.maq)return r;
     r.h=horasPedido(p);const k=up(p.maq),M=achar(p.maq);
-    if(isN(p.real))r.desvio=p.real-r.h;
-    if(concl(p)){r.sit='Concluído';return r}
-    filas[k]=(filas[k]||0)+r.h;r.fila=filas[k];
+    if(concl(p)){if(isN(p.real))r.desvio=p.real-r.h;r.sit='Concluído';return r}
+    const f=(st.feito||{})[p.id];r.feitas=horasFeitas(p,f,ref);r.falta=horasFalta(p,f,r.h,r.feitas);r.passou=r.h>0&&r.falta<1e-6;
+    filas[k]=(filas[k]||0)+r.falta;r.fila=filas[k];
     if(M){r.dias=diaTermino(M.acum,r.fila);if(r.dias<=N)r.fim=datas[r.dias-1]}
     r.sit=!M?'Máquina não cadastrada':!M.ativa?'Máquina inativa':r.dias>N?'Além do calendário':!isN(p.prazo)?'Sem prazo':r.fim>p.prazo?'ATRASA':'OK';
     return r});
   const carga=maqs.map(M=>{const g=peds.filter(r=>r.fila!==null&&up(r.p.maq)===M.sig);
-    const fila=g.reduce((a,r)=>a+r.h,0),lim=ref+7*n0(c.hor);
+    const fila=g.reduce((a,r)=>a+r.falta,0),lim=ref+7*n0(c.hor);
     const cap=M.dia.reduce((a,h,i)=>a+(datas[i]<lim?h:0),0),dt=fila===0?null:diaTermino(M.acum,fila);
     const oc=cap?fila/cap:null;
     return {M,cap,fila,abertos:g.length,fim:dt===null?null:dt>N?'> 180 dias':datas[dt-1],oc,livre:cap-fila,
       atras:g.filter(r=>r.sit==='ATRASA').length,
       sit:!M.ativa?'Inativa':!cap?'Sem capacidade':oc>=c.limN?'Não cabe':oc>=c.limA?'Apertado':'Livre'}});
   function simular(maq,h,prazo){
-    const M=achar(maq),g=peds.filter(r=>r.fila!==null&&up(r.p.maq)===up(maq)),fila=g.reduce((a,r)=>a+r.h,0),total=fila+n0(h);
+    const M=achar(maq),g=peds.filter(r=>r.fila!==null&&up(r.p.maq)===up(maq)),fila=g.reduce((a,r)=>a+r.falta,0),total=fila+n0(h);
     const r={M,fila,total,dias:null,fim:null,folga:null,res:'Máquina não cadastrada'};if(!M)return r;
     r.dias=diaTermino(M.acum,total);if(r.dias<=N)r.fim=datas[r.dias-1];
     if(r.fim!==null)r.folga=r.fim<=prazo?diasUteis(r.fim,prazo,fer)-1:-(diasUteis(prazo,r.fim,fer)-1);
@@ -62,13 +68,13 @@ function calcular(st){
   /* Medidor do mês (k: 0 = mês da referência, 1 = próximo...). O pedido conta como vendido no mês da ENTREGA.
      livre: o que sobra depois da fila inteira da máquina, inclusive pedidos de outros meses e sem data.
      Negativo só quando o que vence até o fim do mês não cabe até lá, em nenhuma ordem.
-     perdida: dias que já passaram sem venda. passou: horas concluídas nos dias que já passaram. antes: parte vendida deste mês feita em outro. outros: horas tomadas por pedidos de outros meses ou sem data.
+     perdida: dias que já passaram sem venda. feito: horas concluídas, inclusive a parte pronta dos pedidos em aberto. passou: horas feitas nos dias que já passaram. antes: parte vendida deste mês feita em outro. outros: horas tomadas por pedidos de outros meses ou sem data.
      cap = vend + atras - antes + outros + perdida + livre. */
   function mes(k){
     const r0=new Date((ref-25569)*864e5),ini=Date.UTC(r0.getUTCFullYear(),r0.getUTCMonth()+k,1)/864e5+25569,fim=Date.UTC(r0.getUTCFullYear(),r0.getUTCMonth()+k+1,0)/864e5+25569;
     const contar=x=>{if(k<0){x.livre=x.antes=x.outros=0;x.perdida=x.cap-x.vend-x.atras;return}
       const A=horasAte(x.M,ini-1),B=horasAte(x.M,fim);let fila=0,vence=0;
-      for(const r of peds)if(r.fila!==null&&x.M.sig&&up(r.p.maq)===x.M.sig){fila+=r.h;if(isN(r.p.prazo)&&r.p.prazo<=fim)vence+=r.h}
+      for(const r of peds)if(r.fila!==null&&x.M.sig&&up(r.p.maq)===x.M.sig){fila+=r.falta;if(isN(r.p.prazo)&&r.p.prazo<=fim)vence+=r.falta}
       const falta=Math.max(0,vence-B),dentro=Math.max(0,Math.min(fila,B)-A),pas=x.cap-x.resta,fp=Math.min(x.feito,pas),adi=Math.max(0,x.aberto-dentro-falta);
       x.livre=falta>1e-9?-falta:x.resta-dentro;x.perdida=pas-fp;x.passou=fp;x.antes=adi+x.feito-fp;x.outros=x.resta-x.livre-(x.aberto-adi)};
     const fechar=x=>{const oc=x.vend+x.atras;x.oc=x.cap?oc/x.cap:null;
@@ -83,7 +89,7 @@ function calcular(st){
       if(!isN(p.prazo)){if(!feito)semPrazo.push({r,h});continue}
       const doMes=p.prazo>=ini&&p.prazo<=fim,atras=k===0&&!feito&&p.prazo<ini;if(!doMes&&!atras)continue;
       const x=ms.find(y=>y.M.sig&&y.M.sig===up(p.maq));if(!x){semMaq.push({r,h});continue}
-      x[atras?'atras':'vend']+=h;if(feito)x.feito+=h;else x.aberto+=h;itens.push({r,h,atras,feito,tipo:x.tipo})}
+      x[atras?'atras':'vend']+=h;const fa=feito?0:r.falta;x.feito+=h-fa;x.aberto+=fa;itens.push({r,h,atras,feito,tipo:x.tipo})}
     ms.forEach(contar);
     const soma=(o,l)=>{const x=zero(o);for(const y of l)for(const n of CAMPOS)x[n]+=y[n];return fechar(x)};
     const vistas=ms.filter(x=>x.M.ativa||x.vend+x.atras>0),centros=[...new Set(vistas.map(x=>x.tipo))].map(tipo=>{const l=vistas.filter(x=>x.tipo===tipo);return soma({tipo,maqs:l},l)});
