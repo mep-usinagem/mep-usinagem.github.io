@@ -51,7 +51,7 @@ const Ajuda = (() => {
       at: 'O tempo das paradas é corrido, incluindo noites e fins de semana.' },
 
     { id: 'ligar', g: 'Tablet dos operadores', ic: 'tablet', t: 'Ligar um tablet', d: 'Preparar o aparelho uma única vez', so: 'tablets',
-      p: [`No navegador do tablet, abra <b style="overflow-wrap:anywhere">${h(c.enderecoTablet)}</b>`, 'Entre com o seu usuário e a sua senha.', 'Dê um nome ao aparelho, como “Tablet do torno”, e toque em <b>Ligar</b>.', 'Um tablet serve para todas as máquinas. Para ele abrir sempre em uma só, toque no aviso do alto da tela e escolha em <b>Este tablet mostra</b>.', 'Pronto: seu acesso sai do tablet e ele passa a servir só para apontar.'],
+      p: [`No navegador do tablet, abra <b style="overflow-wrap:anywhere">${h(c.enderecoTablet)}</b>`, 'Se quiser o ícone na tela, toque em <b>Instalar app</b> e abra por ele antes de continuar.', 'Entre com o seu usuário e a sua senha.', 'Dê um nome ao aparelho, como “Tablet do torno”, e toque em <b>Ligar</b>.', 'Um tablet serve para todas as máquinas. Para ele abrir sempre em uma só, toque no aviso do alto da tela e escolha em <b>Este tablet mostra</b>.', 'Pronto: seu acesso sai do tablet e ele passa a servir só para apontar.'],
       ex: '<p>O tablet quebrou ou sumiu? Em <b>Usuários</b>, na lista <b>Tablets ligados</b>, clique em <b>Desligar</b>. Ele deixa de receber as filas.</p>',
       at: 'Faça isso com internet. Depois, a tela abre mesmo quando a conexão cair.' },
     { id: 'apontar', g: 'Tablet dos operadores', ic: 'feito', t: 'Apontar no tablet', d: 'O que o operador faz em cada serviço', so: 'producao',
@@ -92,8 +92,13 @@ const Ajuda = (() => {
       p: ['Tudo é guardado na planilha Google da empresa, que é privada.', 'Senhas e PINs são guardados cifrados. Ninguém consegue vê-los.', 'Cada alteração registra quem fez e quando.'],
       ex: '<p>A lista mostra os 400 pedidos concluídos mais recentes. Os mais antigos continuam na planilha.</p>',
       at: 'Não digite direto na planilha Google. O sistema confere os dados e registra quem mudou.' },
+    { id: 'app', g: 'Para entender', ic: 'instalar', t: 'Instalar como aplicativo', d: 'Abrir pelo ícone, sem a barra do navegador',
+      p: ['São dois apps: <b>MEP Painel</b>, para quem cuida da carga, e <b>MEP Máquinas</b>, para apontar. Cada um se instala pela própria tela.', '<b>Computador ou Android:</b> toque em <b>Instalar app</b>. No painel, o botão fica no pé do menu. Na tela das máquinas, fica no alto.', '<b>iPhone ou iPad:</b> abra no Safari, toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.', 'Abra pelo ícone novo. O usuário e a senha são os mesmos.'],
+      mais: '<h3>O botão não aparece?</h3><p>O app já pode estar instalado, ou o navegador não oferece a instalação. No computador, use o Chrome ou o Edge. No Android, use o Chrome: menu <b>⋮</b> e <b>Adicionar à tela inicial</b>.</p>',
+      ex: '<p>No escritório, o <b>MEP Painel</b> fica na barra de tarefas do computador. No torno, o <b>MEP Máquinas</b> fica na primeira tela do tablet. Os ícones têm uma faixa: azul no painel e verde nas máquinas.</p>',
+      at: 'O painel instalado continua precisando de internet para abrir. No iPhone e no iPad, instale o MEP Máquinas <b>antes</b> de ligar o aparelho, porque o app guarda os dados separado do navegador.' },
     { id: 'visual', g: 'Para entender', ic: 'recolher', t: 'Menu e tema da tela', d: 'Mais espaço e conforto para os olhos',
-      p: ['No computador, clique em <b>Recolher o menu</b>, no canto de baixo. Ficam só os ícones, com o nome ao passar o mouse.', 'No celular, toque nas três linhas do alto para abrir o menu.', 'No canto de cima, o ícone de sol, lua ou tela troca o tema: claro, escuro ou igual ao aparelho.'],
+      p: ['No computador, clique em <b>Recolher o menu</b>, no canto de baixo. Ficam só os ícones, com o nome ao passar o mouse.', 'No celular, toque nas três linhas do alto para abrir o menu.', 'No canto de cima, o ícone de sol, lua ou tela troca o tema: claro, escuro ou igual ao aparelho. No tablet dos operadores é igual.'],
       ex: '<p>As duas escolhas valem só para este aparelho. Você pode usar escuro no celular e claro no escritório.</p>' }
   ].filter(x => !x.so || pode(x.so)); };
   const DUVIDAS = pode => [

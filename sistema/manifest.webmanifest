@@ -1,1 +1,31 @@
-{"name":"Apontamento das máquinas","short_name":"Máquinas","start_url":"operador.html","scope":"operador.html","display":"standalone","background_color":"#f3f5f8","theme_color":"#12233b","icons":[{"src":"icone.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+ "name": "MEP Máquinas",
+ "short_name": "MEP Máquinas",
+ "description": "Apontamento das máquinas no tablet ou no celular",
+ "lang": "pt-BR",
+ "start_url": "operador.html",
+ "scope": "operador.html",
+ "display": "standalone",
+ "background_color": "#f3f5f8",
+ "theme_color": "#12233b",
+ "icons": [
+  {
+   "src": "icones/maquinas-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/maquinas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/maquinas-recorte.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

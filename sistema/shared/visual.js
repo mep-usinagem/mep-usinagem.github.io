@@ -40,6 +40,7 @@ const Icone = (() => {
     planilha: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12"/>',
     semnet: '<path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/>',
     dados: '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/>',
+    instalar: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
     seta: '<path d="M5 12h14M12 5l7 7-7 7"/>', volta: '<path d="M19 12H5M12 19l-7-7 7-7"/>'
   };
   return n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${D[n] || ''}</svg>`;

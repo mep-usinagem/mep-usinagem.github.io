@@ -14,7 +14,7 @@ const Entrada = (() => {
   const logo = () => marca.logo && marca.logoNome === false ? `<img src="${h(marca.logo)}" alt="${h(marca.empresa)}">` : `${marca.logo ? `<img src="${h(marca.logo)}" alt="">` : ''}<span>${h(marca.empresa)}<small>${h(marca.subtitulo)}</small></span>`;
   function tela(corpo, fn) {
     const e = $('#entrada'); document.body.classList.add('fora'); e.hidden = false;
-    e.innerHTML = `<form class="cx ent" novalidate><div class="logo">${logo()}</div>${window.MEP.LOCAL ? '<p class="tg wa">Simulador: dados fictícios</p>' : ''}${corpo}<p id="eErro" role="alert"></p></form>`;
+    e.innerHTML = `<form class="cx ent" novalidate><div class="logo">${logo()}</div>${window.MEP.LOCAL ? '<p class="tg wa">Simulador: dados fictícios</p>' : ''}${corpo}<p id="eErro" role="alert"></p>${Instalar.botao('bt cic insta')}</form>`;
     const f = e.querySelector('form'), bt = f.querySelector('.p');
     f.onsubmit = async ev => { ev.preventDefault(); if (bt.disabled) return; const t = bt.textContent; bt.disabled = true; bt.textContent = 'Aguarde…'; $('#eErro').textContent = ''; try { await fn(Object.fromEntries(new FormData(f))); } catch (x) { const p = $('#eErro'); if (p) p.textContent = x.message; } bt.disabled = false; bt.textContent = t; };
     f.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { login = f.elements.login?.value || login; ({ entrar, esqueci })[b.dataset.v](); });

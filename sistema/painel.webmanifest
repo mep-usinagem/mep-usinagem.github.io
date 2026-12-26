@@ -1,0 +1,31 @@
+{
+ "name": "MEP Painel",
+ "short_name": "MEP Painel",
+ "description": "Carga das máquinas, pedidos e prazos",
+ "lang": "pt-BR",
+ "start_url": "index.html",
+ "scope": "index.html",
+ "display": "standalone",
+ "background_color": "#f3f5f8",
+ "theme_color": "#12233b",
+ "icons": [
+  {
+   "src": "icones/painel-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/painel-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/painel-recorte.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
