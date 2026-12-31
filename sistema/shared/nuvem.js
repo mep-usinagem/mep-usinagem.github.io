@@ -5,7 +5,7 @@ const Nuvem = (() => {
   const L = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
   const json = (t, p) => { try { return JSON.parse(t) ?? p; } catch (e) { return p; } };
   const TABS = ['maquinas', 'turnos', 'excecoes', 'feriados', 'pedidos'];
-  const CFG = ['ref', 'limA', 'limN', 'hor', 'dias'], MARCA = ['empresa', 'subtitulo', 'corTopo', 'corAcao', 'logo', 'logoAlt', 'logoNome', 'intervalo'];
+  const CFG = ['ref', 'limA', 'limN', 'hor', 'dias'], MARCA = ['empresa', 'subtitulo', 'corTopo', 'corAcao', 'logo', 'logoAlt', 'logoNome', 'intervalo', 'ordem'];
   let ses = json(L.get('mep_sessao'), null), rev = -1, filaMem = [], rodando = null, tent = 0, relogio = 0, ouvir = {}, sit = 'ok';
   const uid = () => crypto.randomUUID(), kFila = () => 'mep_fila_' + (ses ? ses.usuario.id : ''), kEst = () => 'mep_estado_' + (ses ? ses.usuario.id : '');
   const limparSessao = () => { if (ses) { L.del(kEst()); L.del('mep_sessao'); } clearTimeout(relogio); ses = null; rev = -1; };
