@@ -23,11 +23,11 @@ const Entrada = (() => {
   const cp = (n, t, a = '', s = '') => `<label class="cp"><span>${t}</span><input name="${n}" ${a}>${s ? `<small>${s}</small>` : ''}</label>`;
   const seg = (n, t, ac, s) => cp(n, t, `type="password" autocomplete="${ac}" required`, s);
   const dica = 'Senha: pelo menos 8 caracteres. PIN de operador: de 4 a 6 números.';
-  const foi = r => { const u = Nuvem.abrirSessao(r); if (u.trocar) return trocar(true); $('#entrada').hidden = true; $('#entrada').innerHTML = ''; document.body.classList.remove('fora'); pronto(u); };
+  const foi = (r, manter) => { const u = Nuvem.abrirSessao(r, manter); if (u.trocar) return trocar(true); $('#entrada').hidden = true; $('#entrada').innerHTML = ''; document.body.classList.remove('fora'); pronto(u); };
   const dois = d => { if (d.novo !== d.novo2) throw Error('As duas digitações estão diferentes.'); };
   function entrar(msg) {
     tela(`<h1>Entrar</h1>${typeof msg === 'string' ? `<p class="sub">${h(msg)}</p>` : ''}${cp('login', 'Usuário ou e-mail', `autocomplete="username" autocapitalize="none" value="${h(login)}" required`)}${seg('segredo', 'Senha ou PIN', 'current-password')}<label class="lin sub"><input type="checkbox" name="manter"> Manter conectado neste aparelho</label><button class="bt p">Entrar</button><button type="button" class="lk" data-v="esqueci">Esqueci minha senha ou PIN</button>`,
-      async d => { if (!d.login.trim() || !d.segredo) throw Error('Preencha usuário e senha.'); login = d.login; foi(await Nuvem.api('entrar', { login: d.login, segredo: d.segredo, manter: !!d.manter })); });
+      async d => { if (!d.login.trim() || !d.segredo) throw Error('Preencha usuário e senha.'); login = d.login; foi(await Nuvem.api('entrar', { login: d.login, segredo: d.segredo, manter: !!d.manter }), !!d.manter); });
   }
   function esqueci() {
     tela(`<h1>Recuperar acesso</h1><p class="sub">Enviamos um código para o e-mail cadastrado.</p>${cp('login', 'Usuário ou e-mail', `autocomplete="username" autocapitalize="none" value="${h(login)}" required`)}<button class="bt p">Enviar código</button><button type="button" class="lk" data-v="entrar">Voltar</button>`,

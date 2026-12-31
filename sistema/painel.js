@@ -405,7 +405,7 @@ document.addEventListener('dragend',()=>{arr=null;limpaAlvo();document.querySele
 /* ligação com o servidor */
 const digitando=()=>{const a=document.activeElement;return a&&a.matches('main input,main textarea')&&a.value!==a.defaultValue};
 function situacao(s,n){const e=$('#sit');e.innerHTML=s==='ok'?'✓ Salvo':s==='enviando'?'Salvando…':s==='sessao'?'Entre de novo':`<button class="bt" data-a="tentar" title="Tentar agora">▲ Sem conexão${n?` · ${n} aguardando`:''}</button>`}
-function cairSessao(e){if(dl.open)dl.close();if(e.trocar)Entrada.trocar(true);else Entrada.entrar(e.message)}
+function cairSessao(e){if(dl.open)dl.close();if(e.trocar)Entrada.trocar(true);else{Nuvem.limparSessao();U=st=null;hist=[];usuarios=registros=producao=null;$('main').innerHTML='';Entrada.entrar(e.message)}}
 $('#hamb').innerHTML=Icone('menu');recolher(localStorage.getItem(MN)==='1');
 Nuvem.ligar({situacao,aviso:toast,recusa:m=>{hist=[];toast(m)},sessao:cairSessao,intervalo:()=>st?.marca.intervalo,podeAtualizar:()=>!st||!(dl.open||arr||digitando()),
  estado:n=>{const s=st?.sim||simLocal();U=Nuvem.usuario||U;st=n;st.sim=s;if(tela==='prod'&&pode('producao'))buscar('producao');Entrada.vestir(st.marca);pintar()}});

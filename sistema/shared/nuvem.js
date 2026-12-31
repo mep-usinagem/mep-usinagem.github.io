@@ -8,6 +8,8 @@ const Nuvem = (() => {
   const CFG = ['ref', 'limA', 'limN', 'hor', 'dias'], MARCA = ['empresa', 'subtitulo', 'corTopo', 'corAcao', 'logo', 'logoAlt', 'logoNome', 'intervalo'];
   let ses = json(L.get('mep_sessao'), null), rev = -1, filaMem = [], rodando = null, tent = 0, relogio = 0, ouvir = {}, sit = 'ok';
   const uid = () => crypto.randomUUID(), kFila = () => 'mep_fila_' + (ses ? ses.usuario.id : ''), kEst = () => 'mep_estado_' + (ses ? ses.usuario.id : '');
+  const limparSessao = () => { if (ses) { L.del(kEst()); L.del('mep_sessao'); } clearTimeout(relogio); ses = null; rev = -1; };
+  if (ses && ses.ate && Date.now() >= ses.ate) limparSessao();
   const fila = () => { const t = L.get(kFila()); return t === null ? filaMem : json(t, []); };
   const porFila = f => { filaMem = f; if (f.length) { if (!L.set(kFila(), JSON.stringify(f))) { L.del(kFila()); ouvir.aviso?.('Este navegador não consegue guardar alterações. Não feche a página até aparecer "Salvo".'); } } else L.del(kFila()); };
   const situacao = s => { sit = s; ouvir.situacao?.(s, fila().length); };
@@ -22,8 +24,8 @@ const Nuvem = (() => {
     if (!r.ok) throw Object.assign(Error(r.erro || 'Erro no servidor.'), { recusado: !r.interno && !r.ocupado && !r.sessao && !r.trocar, ...r, rede: r.interno || r.ocupado });
     return r;
   }
-  const abrirSessao = r => { ses = { token: r.token, usuario: r.usuario }; L.set('mep_sessao', JSON.stringify(ses)); rev = -1; return r.usuario; };
-  async function sair() { const t = ses?.token; if (ses) { L.del(kEst()); L.del('mep_sessao'); } clearTimeout(relogio); if (t) { try { await api('sair'); } catch (e) {} } ses = null; }
+  const abrirSessao = (r, manter) => { ses = { token: r.token, usuario: r.usuario, ate: Date.now() + (manter ? 30 * 24 : 12) * 36e5 }; L.set('mep_sessao', JSON.stringify(ses)); rev = -1; return r.usuario; };
+  async function sair() { const t = ses?.token; limparSessao(); if (t) { try { await api('sair', { token: t }); } catch (e) {} } }
 
   /* estado <-> planilha */
   const plano = st => ({ ...Object.fromEntries(CFG.map(k => [k, st.cfg[k]])), tipos: st.tipos, motivos: st.motivos, paradas: st.paradas, tiposFer: st.tiposFer, tablet: st.tablet, ...Object.fromEntries(MARCA.map(k => [k, st.marca[k]])) });
@@ -71,7 +73,7 @@ const Nuvem = (() => {
       }
       tent = 0; situacao(fila().length ? 'enviando' : 'ok');
     } catch (e) {
-      if (e.sessao || e.trocar) { situacao('sessao'); ouvir.sessao?.(e); return; }
+      if (e.sessao || e.trocar) { if (e.sessao) limparSessao(); situacao('sessao'); ouvir.sessao?.(e); return; }
       tent++; situacao(e.rede ? 'fora' : 'erro');
     }
   }
@@ -87,5 +89,5 @@ const Nuvem = (() => {
   addEventListener('online', () => { tent = 0; sincronizar(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ses) sincronizar(); });
   addEventListener('beforeunload', e => { if (fila().length && L.get(kFila()) === null) e.preventDefault(); });
-  return { api, abrirSessao, sair, numerar, diferenca, inverso, aplicar, enviar, sincronizar, guardado, fila, uid, TABS, ligar: o => ouvir = o, get usuario() { return ses?.usuario || null; } };
+  return { api, abrirSessao, limparSessao, sair, numerar, diferenca, inverso, aplicar, enviar, sincronizar, guardado, fila, uid, TABS, ligar: o => ouvir = o, get usuario() { return ses?.usuario || null; } };
 })();
