@@ -29,7 +29,7 @@ const Nuvem = (() => {
 
   /* estado <-> planilha */
   const plano = st => ({ ...Object.fromEntries(CFG.map(k => [k, st.cfg[k]])), tipos: st.tipos, motivos: st.motivos, paradas: st.paradas, tiposFer: st.tiposFer, tablet: st.tablet, ...Object.fromEntries(MARCA.map(k => [k, st.marca[k]])) });
-  const deServidor = r => ({ v: 1, feito: r.feito || {}, ...Object.fromEntries(TABS.map(t => [t, r.tabelas[t].sort((a, b) => a.ordem - b.ordem || (a.id < b.id ? -1 : 1))])), cfg: Object.fromEntries(CFG.map(k => [k, r.config[k]])), tipos: r.config.tipos, motivos: r.config.motivos || [], paradas: r.config.paradas, tiposFer: r.config.tiposFer, tablet: r.config.tablet || {}, marca: Object.fromEntries(MARCA.map(k => [k, r.config[k]])) });
+  const deServidor = r => ({ v: 1, feito: r.feito || {}, copia: r.copia || null, ...Object.fromEntries(TABS.map(t => [t, r.tabelas[t].sort((a, b) => a.ordem - b.ordem || (a.id < b.id ? -1 : 1))])), cfg: Object.fromEntries(CFG.map(k => [k, r.config[k]])), tipos: r.config.tipos, motivos: r.config.motivos || [], paradas: r.config.paradas, tiposFer: r.config.tiposFer, tablet: r.config.tablet || {}, marca: Object.fromEntries(MARCA.map(k => [k, r.config[k]])) });
   const ig = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // Itens novos ganham id; itens sem ordem recebem um número entre os vizinhos, e só eles mudam na planilha.
   function numerar(st) {

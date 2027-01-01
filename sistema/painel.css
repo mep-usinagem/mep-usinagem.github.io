@@ -143,3 +143,6 @@ dialog.vop{width:max-content;max-width:98vw;max-height:98vh;overflow:hidden}.vop
 @container(max-width:335px){.ccm{grid-template-columns:1fr}.ccm .rel{max-width:250px}}
 @media(min-width:901px) and (max-width:1250px){.tira em{display:none}}
 @media(max-width:900px){.tira>div button{flex:0 0 132px}.tm .hf{font-size:22px}.tml details{margin-left:0}}
+
+/* Importar lista */
+dialog.larga{width:min(1120px,96vw)}.impc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}.impt{max-height:42vh;overflow:auto}.impt th{position:sticky;top:0;background:var(--sf);z-index:1}.impt input[type=checkbox]{min-height:0;width:18px;height:18px}.impt .tg{white-space:normal;border-radius:10px;min-width:150px}
